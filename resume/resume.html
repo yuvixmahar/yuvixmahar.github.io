@@ -134,19 +134,18 @@
     <h2>Projects</h2>
     <div class="entry">
       <div class="row">
-        <span><span class="title">Wireless Environmental Monitor</span> <span class="stack">| Raspberry Pi Pico 2 W, MicroPython, I2C</span></span><span>May 2026</span>
+        <span><span class="title">PocketSynth</span> <span class="stack">| <a href="https://github.com/yuvixmahar/PocketSynth">github.com/yuvixmahar/PocketSynth</a> | C, STM32 HAL, Cortex-M4F, I2S, DMA, ADC, I2C</span></span><span>Nov 2026 – Dec 2026</span>
       </div>
       <ul>
-        <li>Built a standalone sensor node on a Raspberry Pi Pico 2 W (RP2350, Arm Cortex-M33) that reads a DHT11 temperature/humidity sensor and shows live readings on a 16×2 LCD over I2C.</li>
-        <li>Ran an HTTP server on the microcontroller over Wi-Fi, sharing a single event loop with sensor polling and LCD updates, to serve a live dashboard to any browser on the network with no host machine.</li>
-      </ul>
+        <li>Built a real-time 4-voice polyphonic wavetable synthesizer on an STM32F407, streaming 48 kHz audio to a CS43L22 DAC over I2S with double-buffered DMA at 7.8% CPU and ~9 ms key-to-audio latency (DWT-profiled).</li>
+        <li>Wrote the DSP in C: phase-accumulator oscillators over four wavetables, per-voice ADSR envelopes, and a 341 ms echo in CCM RAM off the DMA bus; an -O2 build made rendering 3.6× faster.</li>      </ul>
     </div>
     <div class="entry">
       <div class="row">
         <span><span class="title">BISONplan</span> <span class="stack">| <a href="https://bisonplan.vercel.app">bisonplan.vercel.app</a> | Python, FastAPI, React, Docker, GitHub Actions</span></span><span>May 2026 – Present</span>
       </div>
       <ul>
-        <li>Launched a course-planning platform for University of Manitoba students that reached 450+ users, 2,000+ page views, and 50k+ API requests in its first month.</li>
+        <li>Launched a UManitoba course planner: 500+ users and 2,000+ page views since launch, 50k+ API requests in its first month.</li>
         <li>Proxied the university’s Aurora (Banner SSB) registration system live instead of mirroring stale data, falling back to age-stamped cached results with freshness banners during upstream outages.</li>
         <li>Guarded schedule correctness with interval-overlap and date-range conflict detection, backed by 170+ automated tests across a 6-job CI pipeline.</li>
       </ul>
@@ -156,7 +155,7 @@
         <span><span class="title">JobRadar</span> <span class="stack">| <a href="https://github.com/yuvixmahar/job-radar">github.com/yuvixmahar/job-radar</a> | Python, asyncio, httpx, SQLite, Pydantic</span></span><span>Jul 2026 – Present</span>
       </div>
       <ul>
-        <li>Built a job-posting monitor with one adapter per ATS platform, not per company (8 integrations incl. Workday, Greenhouse, Lever), loaded as entry-point plugins behind JobSource/Notifier interfaces.</li>
+        <li>Built a job-posting monitor with one adapter per ATS platform, not per company (10 sources incl. Workday, Greenhouse, Lever), loaded as entry-point plugins behind JobSource/Notifier interfaces.</li>
         <li>Fetched all sources concurrently with asyncio under a semaphore cap so one failing source can’t break a run, and deduplicated postings with a SQLite primary key and one batched INSERT OR IGNORE per poll.</li>
         <li>Maintained 95% coverage across 230 tests under strict mypy with fully mocked HTTP; boundary-aware matching keeps C, C++, C#, and .NET distinct.</li>
       </ul>
@@ -165,10 +164,10 @@
     <h2>Skills</h2>
     <div class="skills">
       <p><b>Languages:</b> C, C++, Python, TypeScript, JavaScript, SQL, Bash, Java</p>
-      <p><b>Embedded:</b> ESP32, STM32 (HAL), RP2350 (Pico 2 W), Arduino, MicroPython, CAN bus, I2C, UART, SPI, PWM, ROS2</p>
+      <p><b>Embedded:</b> STM32 (HAL, CubeMX), ESP32, RP2350, Arduino, MicroPython, DMA, ADC, I2S, Timers/PWM, CAN bus, I2C, UART, SPI, ROS2</p>
       <p><b>Backend &amp; Web:</b> FastAPI, REST, JWT, SQLAlchemy, Alembic, asyncio, httpx, Pydantic, React, Vite, Tailwind CSS</p>
       <p><b>Data &amp; Infrastructure:</b> MySQL, PostgreSQL, SQLite, Redis, Docker, Linux (Ubuntu), Nginx, systemd, GitHub Actions, Cloudflare</p>
-      <p><b>Controls &amp; Tools:</b> BACnet, Delta Controls enteliWEB, GCL+, Git, pytest, Vitest, mypy; currently learning NumPy and pandas</p>
+      <p><b>Controls &amp; Tools:</b> BACnet, Delta Controls enteliWEB, GCL+, Git, pytest, Vitest, mypy</p>
     </div>
   </body>
 </html>
