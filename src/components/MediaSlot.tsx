@@ -4,6 +4,30 @@ import type { Media } from '../content'
 export default function MediaSlot({ media: m, slug }: { media: Media; slug: string }) {
   const video = m.kind === 'video'
 
+  if (m.kind === 'youtube' && m.src) {
+    // Privacy-enhanced player: no YouTube cookies until the viewer presses play.
+    const id = encodeURIComponent(m.src)
+    return (
+      <figure className="media filled">
+        <iframe
+          className="youtube"
+          src={`https://www.youtube-nocookie.com/embed/${id}?rel=0`}
+          title={m.alt}
+          loading="lazy"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+        />
+        <figcaption>
+          {m.caption} ·{' '}
+          <a href={`https://youtu.be/${id}`} target="_blank" rel="noreferrer">
+            watch on youtube ↗
+          </a>
+        </figcaption>
+      </figure>
+    )
+  }
+
   if (m.src) {
     const src = `${import.meta.env.BASE_URL}${m.src}`
     // Real media spans the full width at its own shape; only placeholders are 16:10.

@@ -4,7 +4,7 @@ import LedPortrait from './LedPortrait'
 import './Hero.css'
 
 export default function Hero() {
-  const { name, roles, next, links, status, location, resume } = profile
+  const { name, roles, links, status, location, resume } = profile
   return (
     <header className="hero">
       <div className="hero-id">
@@ -22,7 +22,6 @@ export default function Hero() {
               {r}
             </span>
           ))}
-          <span className="hero-next"> // {next} loading_</span>
         </p>
         <div className="hero-actions">
           <a className="btn btn-primary" href={`${import.meta.env.BASE_URL}${resume}`} target="_blank" rel="noreferrer">

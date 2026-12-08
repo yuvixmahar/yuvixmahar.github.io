@@ -55,7 +55,7 @@ export default function ProjectPage({ project: p, detail: d }: { project: Projec
         )}
       </header>
 
-      <Block title="the problem">
+      <Block title={d.problemTitle ?? 'the problem'}>
         {d.problem.map((para) => (
           <p key={para}>{para}</p>
         ))}

@@ -131,10 +131,8 @@ export default function Chip({ onProbe }: { onProbe: (name: string | null) => vo
       ctx.fillText(chip.part, mid, 82)
       ctx.font = '11px "JetBrains Mono", monospace'
       ctx.fillStyle = '#5f6f61'
-      ctx.fillText('embedded', mid, 104)
-      ctx.fillText('swe', mid, 120)
-      ctx.fillStyle = `rgba(167,139,250,${0.55 + 0.3 * Math.sin(tt * 2)})`
-      ctx.fillText('+ ai/ml', mid, 136)
+      ctx.fillText('embedded', mid, 106)
+      ctx.fillText('swe', mid, 124)
       ctx.fillStyle = '#3d4a3f'
       ctx.fillText('rev 2028', mid, 178)
     }
@@ -151,7 +149,6 @@ export default function Chip({ onProbe }: { onProbe: (name: string | null) => vo
   }, [])
 
   const pin = active >= 0 ? PINS[active] : null
-  const { file, percent, done, todo } = chip.firmware
 
   return (
     <div className="chip-panel">
@@ -175,23 +172,6 @@ export default function Chip({ onProbe }: { onProbe: (name: string | null) => vo
             <div className="detail">&nbsp;&nbsp;decoded live on ch2 ↑</div>
           </>
         )}
-      </div>
-      <div className="firmware">
-        <span>flashing {file}</span>
-        <div className="fw-track">
-          <div className="fw-fill" style={{ width: `${percent}%` }} />
-        </div>
-        <span>{percent}%</span>
-      </div>
-      <div className="fw-steps">
-        {done.map((d) => (
-          <span key={d}>
-            {d} <b>✓</b>
-          </span>
-        ))}
-        {todo.map((d) => (
-          <span key={d}>{d} ○</span>
-        ))}
       </div>
       <ul className="sr-only">
         {PINS.map((p) => (

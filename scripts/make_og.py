@@ -74,7 +74,7 @@ def main() -> None:
     card.paste(glow_text, (0, 0), glow_text)
     d.text((80, 215), name, font=name_font, fill=(236, 253, 245))
     d.text((80, 330), "software engineer // embedded systems", font=font(26), fill=(159, 179, 162))
-    d.text((80, 372), "// ai/ml loading_", font=font(26), fill=(167, 139, 250))
+    d.text((80, 372), "// seeking summer 2027 co-op", font=font(26), fill=(74, 222, 128))
     d.text((80, 470), "yuvixmahar.github.io", font=font(26), fill=(95, 111, 97))
 
     card.save(OUT, optimize=True)

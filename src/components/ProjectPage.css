@@ -191,6 +191,20 @@
 .media.filled {
   grid-column: 1 / -1;
 }
+.media .youtube {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-deep);
+}
+.media figcaption a {
+  color: var(--muted);
+}
+.media figcaption a:hover {
+  color: var(--accent);
+}
 .media.filled img,
 .media.filled video {
   height: auto;

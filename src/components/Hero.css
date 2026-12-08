@@ -66,9 +66,6 @@
 .hero-roles .sep {
   color: var(--green);
 }
-.hero-next {
-  color: var(--violet);
-}
 
 .hero-actions {
   display: flex;
